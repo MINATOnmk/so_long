@@ -1,0 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strncmp.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/10/22 13:06:16 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/02/03 11:18:50 by mboulagh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "so_long.h"
+
+int	ft_strncmp(char *str1, char *str2, int n)
+{
+	if (!str1 && !str2)
+		return (0);
+	if (!str1 && str2)
+		return ((int)str2[0]);
+	if (!str2 && str1)
+		return ((int)str1[0]);
+	while ((*str1 != '\0' || *str2 != '\0') && n--)
+	{
+		if (*str1 != *str2)
+			return (*str1 - *str2);
+		str1++;
+		str2++;
+	}
+	return (0);
+}
