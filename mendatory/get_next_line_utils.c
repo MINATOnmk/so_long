@@ -5,12 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/29 04:57:29 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/03 10:21:49 by mboulagh         ###   ########.fr       */
+/*   Created: 2025/02/04 10:50:30 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/02/04 10:50:45 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "so_long.h"
 
 int	ft_strlen(char *s)
 {

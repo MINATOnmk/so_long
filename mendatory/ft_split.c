@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 12:10:20 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/03 13:32:03 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/04 13:57:47 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,7 @@ static char	**allc_failed(char **ptr, int word, char *s, char c)
 				free(ptr[i--]);
 			free(ptr);
 			free(s);
+			puts_fd("Error\n", 2);
 			exit(1);
 		}
 		i++;
@@ -102,13 +103,13 @@ char	**ft_split(char *s, char c)
 	int		i;
 
 	if (s == NULL)
-		exit(1);
+		return (puts_fd("Error\n", 2), exit(1), NULL);
 	word = contw((char *)s, c, &i, &end);
 	ptr = (char **)malloc(sizeof(char *) * (word + 1));
 	if (!ptr)
-		return (free(s), exit(1), NULL);
+		return (free(s), puts_fd("Error\n", 2), exit(1), NULL);
 	if (!allc_failed(ptr, word, (char *)s, c))
-		exit(1);
+		return (puts_fd("Error\n", 2), exit(1), NULL);
 	ptr[word] = NULL;
 	while (i < word)
 	{

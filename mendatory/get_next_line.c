@@ -6,67 +6,12 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/29 04:57:24 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/03 18:56:50 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/04 10:50:26 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-int	ft_strlen(char *s)
-{
-	int	i;
-
-	if (!s)
-		return (0);
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
-}
-
-char	*ft_strdup(char *s1)
-{
-	char		*ptr;
-	size_t		len;
-	size_t		i;
-
-	if (!s1)
-		return (NULL);
-	len = ft_strlen(s1);
-	i = 0;
-	ptr = (char *)malloc((len + 1) * sizeof(char));
-	if (!ptr)
-		return (NULL);
-	while (i < len)
-	{
-		ptr[i] = (char)s1[i];
-		i++;
-	}
-	ptr[i] = '\0';
-	return ((char *)ptr);
-}
-
-char	*ft_strchr( char *str, char c)
-{
-	char			*ptr;
-	size_t			i;
-	size_t			len;
-
-	if (!str)
-		return (NULL);
-	len = ft_strlen(str);
-	ptr = (char *)str;
-	i = 0;
-	while (i <= len)
-	{
-		if (ptr[i] == (char)c)
-			return ((char *)&ptr[i]);
-		i++;
-	}
-	if (c == '\0' && !str[i])
-		return ((char *)(ptr + i));
-	return (NULL);
-}
 static char	*ft_strjoin_free(char *s1, char *s2)
 {
 	char	*ptr;

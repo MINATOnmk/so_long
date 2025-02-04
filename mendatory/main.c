@@ -6,52 +6,53 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 10:04:03 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/03 18:57:45 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/04 14:21:13 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../so_long.h"
+#include "so_long.h"
 
-int is_valid_arg(int ac ,char **av)
+int	is_valid_arg(int ac, char **av)
 {
 	int	len;
-	int fd;
+	int	fd;
 
-	if (ac  != 2)
-		return (perror("invalid argumrnt"), exit(1), 0);
+	if (ac != 2)
+		return (puts_fd("Error\ninvalid agument", 2), exit(1), 0);
 	len = strlen(av[1]);
-	if ((ac != 2 || len <= 4 ) || ft_strncmp(strrchr(av[1], '.'), ".ber\0", 5) != 0)
-		return (perror("invalid argumrnt"), exit(1), 0);
+	if ((ac != 2 || len <= 4)
+		|| ft_strncmp(ft_strrchr(av[1], '.'), ".ber\0", 5) != 0)
+		return (puts_fd("Error\nfile not found", 2), exit(1), 0);
 	fd = open(av[1], 0);
 	if (fd == -1)
-		return (perror("read file"), exit(1), 0);
+		return (puts_fd("Error\nopen fails", 2), exit(1), 0);
 	return (fd);
 }
 
-int main(int ac, char **av)
+void	free_split(char **av)
 {
-	char	*line;
-	int		fd;
+	int	i;
 
-	fd = is_valid_arg(ac , av);
-	av = get_map(fd);
-	if (!line_len(av))
-	{
-		puts("INVALID MAP");	
-	}
-	else
-		puts("VALID");	
-	
+	i = 0;
+	while (av[i])
+		free(av[i++]);
+	free(av);
 }
 
-// int split_ac(char **av)
-// {
-// 	int i;
+void	gg(void)
+{
+	system("leaks so_long");
+}
 
-// 	i = 0;	
-// 	if (!av || !av[0])
-// 		return (0);
-// 	while (av[i])
-// 		i++;
-// 	return (i);
-// }
+int	main(int ac, char **av)
+{
+	int	fd;
+
+	atexit(gg);
+	fd = is_valid_arg(ac, av);
+	av = get_map(fd);
+	if (!line_len(av))
+		return (free_split(av), puts_fd("Error\ninvalid map", 2), 0);
+	else
+		puts("valid");
+}

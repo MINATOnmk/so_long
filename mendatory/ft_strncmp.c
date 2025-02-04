@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 13:06:16 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/03 11:18:50 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/04 14:32:54 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,4 +28,18 @@ int	ft_strncmp(char *str1, char *str2, int n)
 		str2++;
 	}
 	return (0);
+}
+
+char	*ft_strrchr(char *str, int c)
+{
+	int		i;
+
+	i = ft_strlen(str);
+	while (i >= 0)
+	{
+		if (str[i] == (char)c)
+			return (str + i);
+		i--;
+	}
+	return (NULL);
 }
