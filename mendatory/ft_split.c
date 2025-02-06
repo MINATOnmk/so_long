@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 12:10:20 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/04 13:57:47 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/06 21:53:46 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,9 +85,6 @@ static char	**allc_failed(char **ptr, int word, char *s, char c)
 			while (i >= 0)
 				free(ptr[i--]);
 			free(ptr);
-			free(s);
-			puts_fd("Error\n", 2);
-			exit(1);
 		}
 		i++;
 	}

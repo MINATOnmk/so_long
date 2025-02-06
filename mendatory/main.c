@@ -6,13 +6,13 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 10:04:03 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/04 14:21:13 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/06 10:06:15 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-int	is_valid_arg(int ac, char **av)
+static int	file_check(int ac, char **av)
 {
 	int	len;
 	int	fd;
@@ -32,7 +32,8 @@ int	is_valid_arg(int ac, char **av)
 void	free_split(char **av)
 {
 	int	i;
-
+	if (!av)
+		return ;
 	i = 0;
 	while (av[i])
 		free(av[i++]);
@@ -47,12 +48,16 @@ void	gg(void)
 int	main(int ac, char **av)
 {
 	int	fd;
+	t_game info;
 
 	atexit(gg);
-	fd = is_valid_arg(ac, av);
-	av = get_map(fd);
-	if (!line_len(av))
-		return (free_split(av), puts_fd("Error\ninvalid map", 2), 0);
-	else
-		puts("valid");
+	fd = file_check(ac, av);
+	info.join = get_map(fd);
+	
+	// av = ft_split(ft_strdup(info.join),'\n');
+	// info.map = ft_split(info.join,'\n');
+	// if (!line_len(av))
+	// 	return (free_split(av), puts_fd("Error\ninvalid map", 2), 0);
+	// else
+	// 	puts("valid");
 }

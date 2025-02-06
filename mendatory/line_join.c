@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 12:11:46 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/04 14:02:50 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/06 10:15:57 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ static	void	f(char *s1, char *s2, char *s3)
 	free(s3);
 }
 
-char	**get_map(int fd)
+char	*get_map(int fd)
 {
 	int		i;
 	char	*line;
@@ -109,5 +109,5 @@ char	**get_map(int fd)
 	}
 	if (!player_coin(join, 0))
 		return (free(join), puts_fd("Error\nP_E_0_1_C", 2), exit(1), NULL);
-	return (ft_split(join, '\n'));
+	return (join);
 }

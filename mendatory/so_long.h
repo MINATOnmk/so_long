@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 10:07:24 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/04 14:22:56 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/06 15:02:21 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,29 @@ char	*get_next_line(int fd);
 char	*ft_strchr(char *str, char c);
 int		ft_strlen(char *str);
 char	*ft_strdup(char *str);
-
 int		ft_strncmp(char *str1, char *str2, int n);
 char	**ft_split(char *s, char c);
-char	**get_map(int fd);
+char	*get_map(int fd);
 int		line_len(char **av);
 int		ft_strncmp(char *str1, char *str2, int n);
 char	*ft_strrchr(char *str, int c);
 void	puts_fd(char *s, int fd);
+
+
+typedef	struct game
+{
+	char *join;
+	char	**map;
+	char **map_c;
+	int coin;
+	int	x_p;
+	int	y_p;
+	int	x_e;
+	int	y_e;
+	int width;
+	int	height;
+}t_game;
+
+
 
 #endif
