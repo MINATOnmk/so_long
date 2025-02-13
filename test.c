@@ -1,10 +1,21 @@
-#include <libc.h>
 #include "mlx.h"
+#include <stdio.h>
 
-int main()
+int main(void)
 {
-	void *ptr= mlx_init();
-	void *ptr1= mlx_new_window(ptr, 5120/2.1,2880/2.1,"amine_zamale");
-	mlx_clear_window(ptr, ptr1);
-	mlx_loop(ptr);
-	}
+    void *mlx;
+    void *img = NULL; // Intentionally set to NULL
+
+    mlx = mlx_init();
+    if (!mlx)
+    {
+        printf("Failed to initialize MLX\n");
+        return (1);
+    }
+
+    printf("Calling mlx_destroy_image(NULL)...\n");
+    mlx_destroy_image(mlx, img); // Test NULL behavior
+
+    printf("No crash! mlx_destroy_image(NULL) seems safe.\n");
+    return (0);
+}

@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 12:10:20 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/06 21:53:46 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/09 11:54:03 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,5 +114,5 @@ char	**ft_split(char *s, char c)
 		ft_strlcpy(ptr[i], s + start, end - start + 1);
 		i++;
 	}
-	return (free(s), s = NULL, ptr);
+	return (ptr);
 }

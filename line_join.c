@@ -6,11 +6,18 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 12:11:46 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/06 10:15:57 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/13 18:26:17 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
+
+static	void	f(char *s1, char *s2, char *s3)
+{
+	free(s1);
+	free(s2);
+	free(s3);
+}
 
 static char	*ft_onenull( char *s1, char *s2)
 {
@@ -49,65 +56,28 @@ static char	*line_join(char *s1, char *s2)
 	return (ptr - len - 1);
 }
 
-static int	player_coin(char *s, int i)
-{
-	int	player;
-	int	coin;
-	int	exit;
-	int	wall;
-	int	space;
 
-	player = 0;
-	coin = 0;
-	exit = 0;
-	wall = 0;
-	space = 0;
-	while (s[i])
-	{
-		if (!(s[i] == '0' || s[i] == '1' || s[i] == 'C'
-				|| s[i] == 'E' || s[i] == 'P' || s[i] == '\n'))
-			return (0);
-		player = player + (s[i] == 'P');
-		coin = coin + (s[i] == 'C');
-		exit = exit + (s[i] == 'E');
-		wall = wall + (s[i] == '1');
-		space = space + (s[i] == '0');
-		i++;
-	}
-	return ((player == 1 && exit == 1 && wall >= 1 && space >= 1 && coin >= 1));
-}
-
-static	void	f(char *s1, char *s2, char *s3)
+int get_map(t_game *s)
 {
-	free(s1);
-	free(s2);
-	free(s3);
-}
-
-char	*get_map(int fd)
-{
-	int		i;
 	char	*line;
-	char	*join;
 	char	*tmp;
 
-	join = NULL;
-	line = NULL;
-	i = 0;
-	line = get_next_line(fd);
+	line = get_next_line(s->fd);
 	if (!line)
-		return (close(fd), puts_fd("Error\n", 2), exit(1), NULL);
+		return (per(),0);
 	while (line)
 	{
-		tmp = join;
-		join = line_join(join, line);
-		close(fd);
-		if (!join || line[0] == '\n')
-			return (f(tmp, line, join), puts_fd("Error", 2), exit(1), NULL);
+		tmp = s->join;
+		s->join = line_join(s->join, line);
+		if (!s->join || line[0] == '\n')
+			return (f(tmp, line, NULL), close(s->fd), per(),0);
 		f(tmp, line, NULL);
-		line = get_next_line(fd);
+		line = get_next_line(s->fd);
 	}
-	if (!player_coin(join, 0))
-		return (free(join), puts_fd("Error\nP_E_0_1_C", 2), exit(1), NULL);
-	return (join);
+	close(s->fd);
+	if (s->join[ft_strlen(s->join) - 1] == '\n') 
+		return (free(s->join) ,per(),0);
+	if (!player_coin(s->join, 0))
+		return (free(s->join), per(),0);
+	return(1);
 }

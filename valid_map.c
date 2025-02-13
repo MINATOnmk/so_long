@@ -6,25 +6,47 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 12:17:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/02/04 14:24:49 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/02/13 18:31:41 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-int	split_ac(char **av)
+void flood_fill(char **map, int x, int y, int hight, int width)
 {
-	int	i;
+    if (x < 0 || y < 0 || x >= width || y >= hight || 
+        (map[y][x] != '0' && map[y][x] != 'C' && map[y][x] != 'P' && map[y][x] != 'E'))
+        return;
+        map[y][x] = 'A';
 
-	i = 0;
-	if (!av || !av[0])
-		return (0);
-	while (av[i])
-		i++;
-	return (i);
+    flood_fill(map, x + 1, y, hight, width);
+    flood_fill(map, x - 1, y, hight, width);
+    flood_fill(map, x, y + 1, hight, width);
+    flood_fill(map, x, y - 1, hight, width);
 }
 
-static	int	in_map(char *str, int flag)
+
+int check_flood(char **av)
+{
+	int y;
+	int x;
+
+	y = 0;
+	while (av[y])
+	{
+		x = 0;
+		while (av[y][x])
+		{
+			if ((av[y][x]=='P' || av[y][x]=='C'))
+				return (0); 
+			x++;
+		}
+		y++;
+	}
+	return (1);
+}
+
+int	in_map(char *str, int flag)
 {
 	int	i;
 	int	len;
@@ -75,4 +97,32 @@ int	line_len(char **av)
 		i++;
 	}
 	return (1);
+}
+
+int	player_coin(char *s, int i)
+{
+	int	player;
+	int	coin;
+	int	exit;
+	int	wall;
+	int	space;
+
+	player = 0;
+	coin = 0;
+	exit = 0;
+	wall = 0;
+	space = 0;
+	while (s[i])
+	{
+		if (!(s[i] == '0' || s[i] == '1' || s[i] == 'C'
+				|| s[i] == 'E' || s[i] == 'P' || s[i] == '\n'))
+			return (0);
+		player = player + (s[i] == 'P');
+		coin = coin + (s[i] == 'C');
+		exit = exit + (s[i] == 'E');
+		wall = wall + (s[i] == '1');
+		space = space + (s[i] == '0');
+		i++;
+	}
+	return ((player == 1 && exit == 1 && wall >= 1 && space >= 0 && coin >= 1));
 }
